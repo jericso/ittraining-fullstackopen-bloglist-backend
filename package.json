@@ -1,0 +1,22 @@
+{
+  "name": "fullstackopen-bloglist-backend",
+  "version": "0.1.0",
+  "description": "Exercises for the Blog List application's backend from the University of Helsinki’s MOOC - Full Stack Open",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jericso/ittraining-fullstackopen-bloglist-backend.git"
+  },
+  "author": "Jason Ericson",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/jericso/ittraining-fullstackopen-bloglist-backend/issues"
+  },
+  "homepage": "https://github.com/jericso/ittraining-fullstackopen-bloglist-backend#readme",
+  "dependencies": {
+    "dotenv": "^18.0.10"
+  }
+}
