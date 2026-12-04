@@ -4,7 +4,11 @@
   "description": "Exercises for the Blog List application's backend from the University of Helsinki’s MOOC - Full Stack Open",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "node index.js",
+    "dev": "node --watch index.js",
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "deploy-local": "rm -rf /opt/localhost:3005/* && cp -r ./* /opt/localhost:3005",
+    "deploy-dev": "rsync -aP --delete ./ jericso@dev.prolegoma.com:/opt/dev.prolegoma.com:3005"
   },
   "repository": {
     "type": "git",
@@ -17,6 +21,8 @@
   },
   "homepage": "https://github.com/jericso/ittraining-fullstackopen-bloglist-backend#readme",
   "dependencies": {
-    "dotenv": "^18.0.10"
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "mongoose": "^9.13.2"
   }
 }
