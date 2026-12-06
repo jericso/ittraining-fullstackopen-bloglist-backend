@@ -80,6 +80,26 @@ test('a blog with no likes value is saved with zero likes', async () => {
   assert.strictEqual(resultBlog.body.likes, 0);
 });
 
+test('a blog with no title or url returns 400', async () => {
+  const newNoTitleBlog = {
+    author: 'Test Author',
+    url: 'https://example.com/test-blog',
+  };
+
+  const newNoUrlBlog = {
+    title: 'Test Blog',
+    author: 'Test Author',
+  };
+
+  await api.post('/api/blogs').send(newNoTitleBlog).expect(400);
+
+  await api.post('/api/blogs').send(newNoUrlBlog).expect(400);
+
+  const response = await api.get('/api/blogs');
+
+  assert.strictEqual(response.body.length, helper.initialBlogs.length);
+});
+
 after(async () => {
   await mongoose.connection.close();
 });
