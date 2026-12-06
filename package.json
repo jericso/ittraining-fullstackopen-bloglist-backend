@@ -4,9 +4,9 @@
   "description": "Exercises for the Blog List application's backend from the University of Helsinki’s MOOC - Full Stack Open",
   "main": "index.js",
   "scripts": {
-    "start": "node index.js",
-    "dev": "node --watch index.js",
-    "test": "node --test",
+    "start": "cross-env NODE_ENV=production node index.js",
+    "dev": "cross-env NODE_ENV=development node --watch index.js",
+    "test": "cross-env NODE_ENV=test node --test",
     "deploy-local": "rm -rf /opt/localhost:3005/* && cp -r ./* /opt/localhost:3005",
     "deploy-dev": "rsync -aP --delete ./ jericso@dev.prolegoma.com:/opt/dev.prolegoma.com:3005"
   },
@@ -21,8 +21,12 @@
   },
   "homepage": "https://github.com/jericso/ittraining-fullstackopen-bloglist-backend#readme",
   "dependencies": {
+    "cross-env": "^10.1.0",
     "dotenv": "^18.0.10",
     "express": "^5.3.0",
     "mongoose": "^9.13.2"
+  },
+  "devDependencies": {
+    "supertest": "^7.3.2"
   }
 }
